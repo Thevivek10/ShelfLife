@@ -1,10 +1,20 @@
 const express = require('express');
 const { body } = require('express-validator');
+const { rateLimit } = require('express-rate-limit');
 const { register, login, getMe } = require('../controllers/authController');
 const requireAuth = require('../middleware/auth');
 const validate = require('../middleware/validate');
 
 const router = express.Router();
+
+const loginLimiter = rateLimit({
+  windowMs: 15 * 60 * 1000,
+  limit: 10,
+  skipSuccessfulRequests: true,
+  handler: (_req, res) => {
+    res.status(429).json({ message: 'Too many attempts. Try again later.' });
+  },
+});
 
 const emailRule = body('email')
   .isString()
@@ -39,7 +49,7 @@ const loginRules = [
 ];
 
 router.post('/register', registerRules, validate, register);
-router.post('/login', loginRules, validate, login);
+router.post('/login', loginRules, validate, loginLimiter, login);
 router.get('/me', requireAuth, getMe);
 
 module.exports = router;
