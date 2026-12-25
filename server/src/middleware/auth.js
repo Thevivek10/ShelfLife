@@ -1,11 +1,11 @@
-const jwt=require('jsonwebtoken');
-const User= require('../models/User');
-const AppError=require('../utils/AppError');
+const jwt = require('jsonwebtoken');
+const User = require('../models/User');
+const AppError = require('../utils/AppError');
 
-async function requireAuth(req, res, next){
-       const [scheme, token] = (req.headers.authorization || '').split(' ');
+async function requireAuth(req, res, next) {
+  const [scheme, token] = (req.headers.authorization || '').split(' ');
 
-    if (scheme !== 'Bearer' || !token) {
+  if (scheme !== 'Bearer' || !token) {
     throw new AppError(401, 'Please log in');
   }
 

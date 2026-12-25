@@ -11,13 +11,16 @@ function errorHandler(err, req, res, next) {
 
   if (err.name === 'ValidationError') {
     status = 400;
-    message = Object.values(err.errors).map((e) => e.message).join(', ');
+    message = Object.values(err.errors)
+      .map((e) => e.message)
+      .join(', ');
   } else if (err.name === 'CastError') {
     status = 400;
     message = `Invalid ${err.path}`;
   } else if (err.code === 11000) {
     status = 409;
-    message = `${Object.keys(err.keyValue || {}).join(', ') || 'Value'} already exists`;
+    const fields = Object.keys(err.keyValue || {}).filter((key) => key !== 'owner');
+    message = `A record with this ${fields.join(', ') || 'value'} already exists`;
   } else if (err.name === 'VersionError') {
     status = 409;
     message = 'This item was just updated by another request. Please try again.';
