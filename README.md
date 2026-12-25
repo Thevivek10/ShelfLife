@@ -4,6 +4,8 @@ ShelfLife is a stock and expiry tracker for small medical and grocery shops.
 
 Small shops often track stock in a notebook, so products expire on the shelf or run out before anyone notices. ShelfLife records every batch with its expiry date, sells the batch that expires first, and shows what needs attention today.
 
+**Demo video:** [watch the 1-minute walkthrough](docs/shelflife-demo.mp4) (no sound)
+
 ![Dashboard with expired, expiring and low stock](docs/screenshots/dashboard.jpg)
 
 ## Features
